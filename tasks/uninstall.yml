@@ -72,6 +72,7 @@
               {{ couchdb_container_network }}
           register: couchdb_network_deletion_result
           changed_when: couchdb_container_network in couchdb_network_deletion_result.stdout
+          failed_when: couchdb_network_deletion_result.rc != 0 and 'not found' not in couchdb_network_deletion_result.stderr
 
 - name: Check existence of CouchDB local config path
   ansible.builtin.stat:
