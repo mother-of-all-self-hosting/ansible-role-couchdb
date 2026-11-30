@@ -91,6 +91,9 @@
     mode: "0644"
   register: couchdb_systemd_service_result
 
+- name: Determine whether CouchDB container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether CouchDB needs a restart
   ansible.builtin.set_fact:
     couchdb_restart_necessary: >-
@@ -103,4 +106,5 @@
         or couchdb_network_creation_result_ansible_module.changed | default(false)
         or couchdb_network_creation_result_command.changed | default(false)
         or couchdb_systemd_service_result.changed | default(false)
+        or couchdb_container_stale | bool
       }}
