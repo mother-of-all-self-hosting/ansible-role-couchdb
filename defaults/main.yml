@@ -43,11 +43,11 @@ couchdb_container_image_registry_prefix_upstream: "{{ couchdb_container_image_re
 couchdb_container_image_registry_prefix_upstream_default: docker.io/
 
 couchdb_container_image_self_build: false
-couchdb_container_image_self_build_name: "apache/couchdb-docker:{{ couchdb_container_image_self_build_repo_version }}"
+couchdb_container_image_self_build_name: "apache/couchdb-docker:{{ couchdb_version }}"
 couchdb_container_image_self_build_repo: "https://github.com/apache/couchdb-docker.git"
-couchdb_container_image_self_build_repo_version: "{{ couchdb_version }}"
+couchdb_container_image_self_build_repo_version: main  # Neither Git tag nor release is available
 couchdb_container_image_self_build_src_files_path: "{{ couchdb_base_path }}/docker-src"
-couchdb_container_image_self_build_repo_dockerfile_dir: "{{ couchdb_container_image_self_build_src_files_path }}/{{ couchdb_container_image_self_build_repo_version }}"
+couchdb_container_image_self_build_repo_dockerfile_dir: "{{ couchdb_container_image_self_build_src_files_path }}/{{ couchdb_version }}"
 
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 couchdb_container_network: "{{ couchdb_identifier }}"
