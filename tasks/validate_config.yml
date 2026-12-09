@@ -25,6 +25,12 @@
     - couchdb_uid
     - couchdb_gid
 
+- name: Fail if CouchDB architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ couchdb_architecture }}`) which is not currently supported.
+  when: "couchdb_architecture not in ['amd64', 'arm64']"
+
 # CouchDB 3.x removed "Admin Party" mode and its container image refuses to
 # start ("ERROR: CouchDB 3.0+ will no longer run in Admin Party mode") unless
 # an `[admins]` entry exists in one of its configuration files. The role can
