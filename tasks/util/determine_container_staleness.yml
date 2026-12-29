@@ -59,6 +59,7 @@
       loop:
         - "{{ couchdb_base_path }}/env"
         - "{{ couchdb_base_path }}/labels"
+        - "{{ couchdb_config_path }}/local.ini"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ couchdb_identifier }}.service"
 
 - name: Determine whether CouchDB container is stale
